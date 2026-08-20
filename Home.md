@@ -1,1 +1,35 @@
-Welcome to the planx wiki!
+# PlanX
+
+PlanX turns an AI coding agent's plan into a stored, versioned artifact you can
+read, annotate and approve outside the agent. It installs a skill into Codex and
+Claude Code, captures what they plan, and gives you a terminal review over the
+result. Approval refers to an exact version, and the version is what gets built.
+
+`PLAN → REVIEW → REVISE → EXECUTE → RESUME`
+
+## Start here
+
+| Page | What it covers |
+| --- | --- |
+| [Installation](Installation) | Installing the CLI, where the skills and the store land |
+| [The skill](The-Skill) | `/planx` and `$planx`, and the four branches they dispatch on |
+
+## Using PlanX
+
+| Page | What it covers |
+| --- | --- |
+| [Planning](Planning) | What the agent does on the plan branch, and the shape of a captured plan |
+| [Reviewing](Reviewing) | The picker, the review screen, and every key on both |
+| [Feedback and edits](Feedback-and-Edits) | Line feedback, the plan-wide note, and direct edits |
+| [Versions and diffs](Versions-and-Diffs) | Moving between versions and reading the diff |
+| [Hand-offs](Hand-offs) | `s`, the six exits, and what the receiving agent gets |
+| [Resuming a build](Resuming-a-Build) | `ctrl+r` back into the session that built a version |
+| [Custom agents](Custom-Agents) | `planx defaults`, and planning and building in different agents |
+
+## Reference
+
+| Page | What it covers |
+| --- | --- |
+| [CLI reference](CLI-Reference) | Every command and flag, generated from the source |
+| [Troubleshooting](Troubleshooting) | When something is not where you expect it |
+| [FAQ](FAQ) | Short answers, one question at a time |
