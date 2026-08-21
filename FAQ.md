@@ -206,3 +206,8 @@ goes through the CLI, and `planx doctor` is what repairs the index. See
 
 `ctrl+d` in the picker, which confirms first. There is no trash behind it. See
 [Versions and diffs](Versions-and-Diffs).
+
+## Not answered here
+
+Ask it in [Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a).
+Questions that keep coming back end up on this page.

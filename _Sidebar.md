@@ -20,3 +20,8 @@
 - [CLI reference](CLI-Reference)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
+
+*Ask*
+
+- [Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a)
+- [Ideas](https://github.com/thisisnsh/planx/discussions/categories/ideas)

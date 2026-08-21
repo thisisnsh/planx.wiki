@@ -104,3 +104,11 @@ planx --version
 planx --help
 planx <command> --help
 ```
+
+## Still stuck
+
+Ask in [Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a)
+with the command you ran and what came back. If it is a bug, open an
+[issue](https://github.com/thisisnsh/planx/issues); if it is something PlanX
+should do differently, post it in
+[Ideas](https://github.com/thisisnsh/planx/discussions/categories/ideas).

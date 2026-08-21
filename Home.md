@@ -33,3 +33,11 @@ result. Approval refers to an exact version, and the version is what gets built.
 | [CLI reference](CLI-Reference) | Every command and flag, generated from the source |
 | [Troubleshooting](Troubleshooting) | When something is not where you expect it |
 | [FAQ](FAQ) | Short answers, one question at a time |
+
+## Questions and ideas
+
+Ask anything in [Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a) —
+how a key works, whether a workflow is supported, why something behaves the way
+it does. Have something PlanX should do? Post it in
+[Ideas](https://github.com/thisisnsh/planx/discussions/categories/ideas), where it can be
+talked through before anyone builds it.
