@@ -8,9 +8,11 @@ answers in chat.
 | --- | --- |
 | Claude Code | `/planx help <question>` |
 | Codex | `$planx help <question>` |
+| Another agent | The PlanX skill invocation syntax that agent supports |
 
 ```
 /planx help how do I comment on a single line?
+/planx help what can you do?
 /planx help what does s do in the review?
 /planx help where are my plans stored?
 /planx help can I plan in Claude Code and build in Codex?
@@ -19,6 +21,10 @@ answers in chat.
 The answer comes back in a few lines, with a link to the page it came from. No
 plan is created, no version is captured, and nothing in `~/.planx` is touched —
 it is a read, and it ends when the question is answered.
+
+For a broad question such as `what can you do?`, the answer gives you the core
+workflow, the important review features, agent support and the quickest way to
+start. It does not dump every command and key into the chat.
 
 ## What it actually does
 

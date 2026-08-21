@@ -36,16 +36,6 @@ arrives as a diff rather than another wall of text, and approval refers to one
 exact version. A plan you approve without reading is worse than no plan. See
 [Why review an agent's plan](Why-Review-an-Agents-Plan).
 
-### Is there an alternative to Plannotator that runs in the terminal?
-
-PlanX is one. It reviews plans in a terminal rather than a browser UI or an
-editor, stores each as a versioned file, and hands the approved version to any
-agent. The trade is real: Plannotator also reviews code diffs and pull requests,
-has editor and web surfaces and can share a review with a team, and PlanX does
-none of that. Both are open source and free. See
-[PlanX and other plan-review tools](PlanX-and-Other-Plan-Review-Tools) for the
-comparison written out.
-
 ### Is PlanX open source?
 
 Yes, MIT-licensed. The CLI is published as `@thisisnsh/planx` on npm, and the

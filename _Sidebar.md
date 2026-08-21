@@ -8,7 +8,6 @@
 - [Plan mode vs. a reviewable plan](Plan-Mode-vs-a-Reviewable-Plan)
 - [Planning with Claude Code](Planning-with-Claude-Code)
 - [Planning with Codex](Planning-with-Codex)
-- [PlanX and other plan-review tools](PlanX-and-Other-Plan-Review-Tools)
 
 *Using PlanX*
 

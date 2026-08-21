@@ -1,8 +1,10 @@
 # Custom agents
 
-PlanX launches `claude` and `codex` itself. Anything else — a wrapper, a flag
-set you always want, a different agent entirely — you tell it about once, and it
-becomes two more rows on the hand-off list.
+The PlanX skill and CLI work with agents beyond Claude Code and Codex. PlanX
+launches those two itself because it knows how to record and resume their
+sessions. Anything else — a wrapper, a flag set you always want, a different
+agent entirely — you tell it about once, and it becomes two more rows on the
+hand-off list.
 
 ```bash
 planx defaults

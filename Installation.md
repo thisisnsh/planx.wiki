@@ -5,7 +5,8 @@ npm install --global @thisisnsh/planx
 ```
 
 That is the whole install. It puts the `planx` binary on your `PATH`, writes the
-PlanX skill into the agents already on the machine, and seeds the store.
+PlanX skill into detected Claude Code and Codex installations, and seeds the
+store.
 
 **Node 20.19 or newer.** The package declares `"node": ">=20.19.0"` and npm
 refuses the install below it.
@@ -24,6 +25,11 @@ to install it, then carries on with what you asked for. See
 
 If you already know you want PlanX, `npm install --global @thisisnsh/planx` is
 one step instead of two.
+
+For another agent, install the skill with the skill manager that agent supports,
+then add its command with [`planx defaults`](Custom-Agents). The skill and CLI
+work there too; automatic session recording and resuming depend on the agent
+integration.
 
 ## What `postinstall` does
 

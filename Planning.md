@@ -84,6 +84,11 @@ both. See [Hand-offs](Hand-offs) and [Resuming a build](Resuming-a-Build).
 An agent that passes no session id is still a normal way in. The review simply
 cannot restart it, so it hands you a command to paste instead.
 
+This is the first-class difference, not a limit on the skill or review. PlanX
+knows how to record, launch and resume Claude Code and Codex sessions itself.
+Another agent can still plan, capture, revise and execute; install the skill and
+add its launch command with [`planx defaults`](Custom-Agents).
+
 ## Capturing by hand
 
 You do not need the skill to store a plan.

@@ -1,11 +1,23 @@
 # PlanX
 
-PlanX turns an AI coding agent's plan into a stored, versioned artifact you can
-read, annotate and approve outside the agent. It installs a skill into Codex and
-Claude Code, captures what they plan, and gives you a terminal review over the
-result. Approval refers to an exact version, and the version is what gets built.
+PlanX turns a plan from Claude Code, Codex or another AI coding agent into a
+stored, versioned artifact you can read, annotate and approve outside the agent.
+The same skill and terminal review work across agents. Claude Code and Codex
+have first-class setup, session recording and resuming; other agents can install
+the skill and use [custom hand-off commands](Custom-Agents).
 
 `PLAN → REVIEW → REVISE → EXECUTE → RESUME`
+
+## What PlanX gives you
+
+- A stored plan that survives the chat and is identified by an exact version.
+- A terminal review with folding, line comments, plan-wide notes and direct
+  edits.
+- Word-level diffs between revisions, with unchanged sections collapsed.
+- A hand-off that builds the version you approved, not whichever version is
+  newest.
+- The freedom to plan with one agent and revise or build with another.
+- Session recording and resuming when PlanX knows how to restart the agent.
 
 ## Start here
 
@@ -17,7 +29,6 @@ result. Approval refers to an exact version, and the version is what gets built.
 | [Plan mode vs. a reviewable plan](Plan-Mode-vs-a-Reviewable-Plan) | How PlanX relates to the plan mode your agent already has |
 | [Planning with Claude Code](Planning-with-Claude-Code) | `/planx`, the capture, the review, the hand-off |
 | [Planning with Codex](Planning-with-Codex) | `$planx`, why the sigil differs, and planning across two agents |
-| [PlanX and other plan-review tools](PlanX-and-Other-Plan-Review-Tools) | An honest comparison, including what PlanX does not do |
 
 ## Using PlanX
 

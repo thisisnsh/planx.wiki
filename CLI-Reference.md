@@ -5,7 +5,7 @@
 
 # CLI reference
 
-Generated from planx 0.10.0.
+Generated from planx 0.14.0.
 
 ## Global flags
 
@@ -18,7 +18,110 @@ Generated from planx 0.10.0.
 
 `NO_COLOR` is honoured, and `PLANX_DIR` sets the store the same way `--dir` does.
 
-## `planx capture`
+## Run by you
+
+The normal interactive commands: review plans and configure hand-offs.
+
+### `planx diff`
+
+Review a plan, or print a diff between two versions.
+
+```
+planx [diff] [id] [vA] [vB] [--print] [--plain|--rich] [--stat]
+```
+
+In a terminal this opens the review TUI on the diff against the previous version — you opened v4 because v4 is new, and what is new about it is the diff. Press d to see the plan on its own instead. Select lines, comment on them or rewrite them, then submit — an empty submit is how you say the plan is fine. The command name is optional in front of a plan — `planx <id>` is the same thing. Piped or with --print it writes the diff to stdout and exits. With no arguments it opens a picker.
+
+| Flag | Meaning |
+| --- | --- |
+| `--print` | Non-interactive: write the diff to stdout and exit. |
+| `--plain` | Raw unified diff, no rich rendering. |
+| `--rich` | Rich rendering (the default). |
+| `--stat` | Just the summary line. |
+
+```bash
+planx diff guard-clock-a3f9
+planx diff guard-clock-a3f9 v1 v3 --print --plain
+```
+
+### `planx defaults`
+
+Your own commands for the review hand-off.
+
+```
+planx defaults [--revise CMD] [--execute CMD] [--json]
+```
+
+Set once, globally, and the review offers them as two more rows on the list `s` opens — above the ones planx builds itself, so a command you wrote is what `1` picks. planx takes the command you stored and puts the skill invocation on the end of it as one quoted argument, spelt `$planx …` for a command that runs Codex and `/planx …` for everything else, because that is how each agent invokes a skill. So the command has to be written to take a trailing prompt, and the agent it names needs the planx skill installed for that prompt to mean anything there. With a flag it sets and prints; an empty value clears. With neither, in a terminal, it opens a screen. Rewriting one of these rows in the review before running it stores what you typed, minus the appended prompt, as the new default.
+
+| Flag | Meaning |
+| --- | --- |
+| `--revise <CMD>` | Your own command for the revise hand-off. Empty clears it. |
+| `--execute <CMD>` | Your own command for the execute hand-off. Empty clears it. |
+
+```bash
+planx defaults
+planx defaults --revise "codex exec --full-auto"
+planx defaults --execute ""
+```
+
+## Housekeeping you run
+
+Install, remove, update and repair PlanX.
+
+### `planx add-skills`
+
+Add the planx skills to Claude Code or Codex, and seed the store.
+
+```
+planx add-skills [--no-store] [--local]
+```
+
+Detects Claude Code and Codex installations on this machine, writes a skill into each, and seeds ~/.planx, showing each step as it happens. Touches no agent settings files. Idempotent, and it marks what it wrote so `remove-skills` removes only that. npm runs this after every install, so an upgrade refreshes your skills without being asked twice; run it by hand to pick up an agent you installed since. For another agent, use its skill installer and configure its hand-off with `planx defaults`.
+
+| Flag | Meaning |
+| --- | --- |
+| `--no-store` | Write skills only; leave ~/.planx alone. |
+| `--local` | Write into ./.claude/skills for a repo-local install. |
+| `--agent <NAME>` | Only this agent. Repeatable. |
+
+### `planx remove-skills`
+
+Remove what add-skills wrote, and offer to delete the store.
+
+```
+planx remove-skills [--local]
+```
+
+Removes only the skill directories planx wrote — one you edited by hand is left alone and reported. Then it asks whether to delete ~/.planx, naming the path and how many plans are in it. A non-interactive run never deletes and never asks.
+
+| Flag | Meaning |
+| --- | --- |
+| `--local` | Remove from ./.claude/skills instead of $HOME. |
+
+### `planx update`
+
+Install the latest planx from npm.
+
+```
+planx update
+```
+
+Runs `npm install -g @thisisnsh/planx@latest --foreground-scripts` and hands the terminal to npm, so its output scrolls and the `add-skills` its postinstall runs is drawn live at the end of it. Checks the registry first and does nothing when you are already on the latest. npm’s exit code is this command’s exit code.
+
+### `planx doctor`
+
+Check the store for problems and rebuild the index.
+
+```
+planx doctor
+```
+
+## Run by your agent
+
+The PlanX skill normally runs these protocol commands. They remain available for manual and scripted workflows.
+
+### `planx capture`
 
 Store a version of a plan.
 
@@ -46,7 +149,7 @@ planx capture --stdin --title "Guard the clock regression" < plan.md
 planx capture --plan-id guard-clock-a3f9 --parent v2 --stdin
 ```
 
-## `planx revise`
+### `planx revise`
 
 Pick a plan back up: the feedback left on it.
 
@@ -61,7 +164,7 @@ planx revise guard-clock-a3f9 v3
 planx revise guard-clock-a3f9 latest
 ```
 
-## `planx execute`
+### `planx execute`
 
 Hand the plan over to be built, and mark the version being built.
 
@@ -82,50 +185,7 @@ planx execute guard-clock-a3f9 v3 --session-id 0f2c…
 planx execute guard-clock-a3f9 v3 --no-mark
 ```
 
-## `planx diff`
-
-Review a plan, or print a diff between two versions.
-
-```
-planx [diff] [id] [vA] [vB] [--print] [--plain|--rich] [--stat]
-```
-
-In a terminal this opens the review TUI on the diff against the previous version — you opened v4 because v4 is new, and what is new about it is the diff. Press d to see the plan on its own instead. Select lines, comment on them or rewrite them, then submit — an empty submit is how you say the plan is fine. The command name is optional in front of a plan — `planx <id>` is the same thing. Piped or with --print it writes the diff to stdout and exits. With no arguments it opens a picker.
-
-| Flag | Meaning |
-| --- | --- |
-| `--print` | Non-interactive: write the diff to stdout and exit. |
-| `--plain` | Raw unified diff, no rich rendering. |
-| `--rich` | Rich rendering (the default). |
-| `--stat` | Just the summary line. |
-
-```bash
-planx diff guard-clock-a3f9
-planx diff guard-clock-a3f9 v1 v3 --print --plain
-```
-
-## `planx defaults`
-
-Your own commands for the review hand-off.
-
-```
-planx defaults [--revise CMD] [--execute CMD] [--json]
-```
-
-Set once, globally, and the review offers them as two more rows on the list `s` opens — above the ones planx builds itself, so a command you wrote is what `1` picks. planx takes the command you stored and puts the skill invocation on the end of it as one quoted argument, spelt `$planx …` for a command that runs Codex and `/planx …` for everything else, because that is how each agent invokes a skill. So the command has to be written to take a trailing prompt, and the agent it names needs the planx skill installed for that prompt to mean anything there. With a flag it sets and prints; an empty value clears. With neither, in a terminal, it opens a screen. Rewriting one of these rows in the review before running it stores what you typed, minus the appended prompt, as the new default.
-
-| Flag | Meaning |
-| --- | --- |
-| `--revise <CMD>` | Your own command for the revise hand-off. Empty clears it. |
-| `--execute <CMD>` | Your own command for the execute hand-off. Empty clears it. |
-
-```bash
-planx defaults
-planx defaults --revise "codex exec --full-auto"
-planx defaults --execute ""
-```
-
-## `planx show`
+### `planx show`
 
 Print a stored version of a plan.
 
@@ -145,7 +205,7 @@ planx show guard-clock-a3f9 v3 --plain
 planx show guard-clock-a3f9 latest
 ```
 
-## `planx list`
+### `planx list`
 
 List stored plans, newest first.
 
@@ -156,52 +216,3 @@ planx list [--here] [--json]
 | Flag | Meaning |
 | --- | --- |
 | `--here` | Only plans captured in the current directory. |
-
-## `planx add-skills`
-
-Add the planx skills to your agents, and seed the store.
-
-```
-planx add-skills [--no-store] [--local]
-```
-
-Detects which agents are on this machine, writes a skill into each, and seeds ~/.planx, showing each step as it happens. Touches no agent settings files. Idempotent, and it marks what it wrote so `remove-skills` removes only that. npm runs this after every install, so an upgrade refreshes your skills without being asked twice; run it by hand to pick up an agent you installed since.
-
-| Flag | Meaning |
-| --- | --- |
-| `--no-store` | Write skills only; leave ~/.planx alone. |
-| `--local` | Write into ./.claude/skills for a repo-local install. |
-| `--agent <NAME>` | Only this agent. Repeatable. |
-
-## `planx remove-skills`
-
-Remove what add-skills wrote, and offer to delete the store.
-
-```
-planx remove-skills [--local]
-```
-
-Removes only the skill directories planx wrote — one you edited by hand is left alone and reported. Then it asks whether to delete ~/.planx, naming the path and how many plans are in it. A non-interactive run never deletes and never asks.
-
-| Flag | Meaning |
-| --- | --- |
-| `--local` | Remove from ./.claude/skills instead of $HOME. |
-
-## `planx update`
-
-Install the latest planx from npm.
-
-```
-planx update
-```
-
-Runs `npm install -g @thisisnsh/planx@latest --foreground-scripts` and hands the terminal to npm, so its output scrolls and the `add-skills` its postinstall runs is drawn live at the end of it. Checks the registry first and does nothing when you are already on the latest. npm’s exit code is this command’s exit code.
-
-## `planx doctor`
-
-Check the store for problems and rebuild the index.
-
-```
-planx doctor
-```
-

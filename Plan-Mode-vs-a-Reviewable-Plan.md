@@ -82,5 +82,4 @@ when the thing that plans and the thing that builds are not the same session.
   are not yet sure you need this.
 - [Planning with Claude Code](Planning-with-Claude-Code) — the workflow, end to
   end.
-- [PlanX and other plan-review tools](PlanX-and-Other-Plan-Review-Tools) — an
-  honest comparison.
+- [Custom agents](Custom-Agents) — use the skill and review with another agent.

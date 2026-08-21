@@ -13,9 +13,12 @@ upgrade rewrites the skill, so the instructions the agent reads always match the
 | --- | --- |
 | Claude Code | `/planx <task>` |
 | Codex | `$planx <task>` |
+| Another agent | The skill invocation syntax that agent supports |
 
 That difference is real, not cosmetic: it is how each agent spells a skill
 invocation, and PlanX uses the right one when it composes a command for you.
+The skill itself is not limited to those two agents. Install it in another
+skill-capable agent and add that agent as a [custom command](Custom-Agents).
 
 **A new agent session is required after installing.** A session already running
 loaded its skills at start-up and does not see one written underneath it.
