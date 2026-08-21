@@ -62,6 +62,18 @@ Yes — that is the point of storing the plan as a file. Claude Code can researc
 and plan, Codex can build, and the version number is the whole hand-off. See
 [Custom agents](Custom-Agents).
 
+### Can I ask my agent how PlanX works instead of reading this?
+
+Yes. `/planx help <question>` — `$planx help <question>` in Codex — has the
+agent fetch the wiki page that covers it and answer in chat. See
+[Asking for help](Help).
+
+### Will `/planx help me do X` answer instead of planning?
+
+No. `help` takes the wiki branch only when the rest of the line is a question
+about PlanX. A task that begins with help is planned like any other, and a line
+that reads both ways gets a question back. See [Asking for help](Help).
+
 ### `/planx` does nothing after installing. Why?
 
 Start a new agent session. A session already running does not pick up a skill
@@ -209,5 +221,7 @@ goes through the CLI, and `planx doctor` is what repairs the index. See
 
 ## Not answered here
 
-Ask it in [Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a).
-Questions that keep coming back end up on this page.
+Try `/planx help <question>` first — it reads the whole wiki, not just this
+page. If that comes back empty, ask it in
+[Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a). Questions
+that keep coming back end up on this page.

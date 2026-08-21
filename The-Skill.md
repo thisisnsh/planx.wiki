@@ -20,7 +20,7 @@ invocation, and PlanX uses the right one when it composes a command for you.
 **A new agent session is required after installing.** A session already running
 loaded its skills at start-up and does not see one written underneath it.
 
-## The four branches
+## The five branches
 
 The skill dispatches on what follows the invocation, and reads only the
 reference file for the branch it took.
@@ -31,9 +31,14 @@ reference file for the branch it took.
 | `/planx <task>` | [Plans it](Planning): clarify, research, write, capture, stop |
 | `/planx revise <id> v<n>` | Reads the review and captures the next version |
 | `/planx execute <id> v<n>` | Marks the version being built, and builds it |
+| `/planx help <question>` | [Answers it](Help) from this wiki, in chat |
 
-You rarely type the last two. The review composes them for you — see
+You rarely type `revise` or `execute`. The review composes them for you — see
 [Hand-offs](Hand-offs).
+
+`help` is a question about PlanX itself. A task that starts with the word help —
+`/planx help me split the auth module` — is planned like any other; see
+[Asking for help](Help).
 
 ## The version travels with the command
 

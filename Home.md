@@ -12,7 +12,7 @@ result. Approval refers to an exact version, and the version is what gets built.
 | Page | What it covers |
 | --- | --- |
 | [Installation](Installation) | Installing the CLI, where the skills and the store land |
-| [The skill](The-Skill) | `/planx` and `$planx`, and the four branches they dispatch on |
+| [The skill](The-Skill) | `/planx` and `$planx`, and the five branches they dispatch on |
 
 ## Using PlanX
 
@@ -33,11 +33,14 @@ result. Approval refers to an exact version, and the version is what gets built.
 | [CLI reference](CLI-Reference) | Every command and flag, generated from the source |
 | [Troubleshooting](Troubleshooting) | When something is not where you expect it |
 | [FAQ](FAQ) | Short answers, one question at a time |
+| [Asking for help](Help) | `/planx help <question>`, answered from this wiki |
 
 ## Questions and ideas
 
-Ask anything in [Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a) —
-how a key works, whether a workflow is supported, why something behaves the way
-it does. Have something PlanX should do? Post it in
+Ask your agent first: `/planx help <question>` reads this wiki and answers in
+chat — see [Asking for help](Help). Anything it does not cover, ask in
+[Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a) — how a key
+works, whether a workflow is supported, why something behaves the way it does.
+Have something PlanX should do? Post it in
 [Ideas](https://github.com/thisisnsh/planx/discussions/categories/ideas), where it can be
 talked through before anyone builds it.

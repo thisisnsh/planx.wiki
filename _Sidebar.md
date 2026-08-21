@@ -23,5 +23,6 @@
 
 *Ask*
 
+- [Asking for help](Help)
 - [Q&A](https://github.com/thisisnsh/planx/discussions/categories/q-a)
 - [Ideas](https://github.com/thisisnsh/planx/discussions/categories/ideas)
