@@ -49,11 +49,12 @@ child row, which is where the history is.
 | `ctrl+r` | [Resume](Resuming-a-Build) the session that built this version |
 | type anything | Filter the list. `backspace` edits the query |
 | `ctrl+c` | Leave PlanX — twice |
+| `ctrl+_` | Hide the hint rows, or show them again |
 
-**Typing filters.** That is why deleting and resuming are on `ctrl+d` and
-`ctrl+r` rather than bare letters: a bare `d` would open a confirmation before
-the filter ever saw it, and no plan whose name starts with `d` could be searched
-for. A filtered list matches plans only and draws every one collapsed, so
+**Typing filters.** That is why deleting, resuming and the hint toggle are on
+`ctrl+d`, `ctrl+r` and `ctrl+_` rather than bare letters: a bare `d` would open a
+confirmation before the filter ever saw it, and no plan whose name starts with
+`d` could be searched for. A filtered list matches plans only and draws every one collapsed, so
 neither arrow does anything while a query is live.
 
 **`esc` does not leave the picker.** Leaving PlanX is `ctrl+c` twice, wherever
@@ -95,6 +96,7 @@ Press `?` in a review for this list on screen.
 | `space` | Collapse the section you are in, or the note — or expand what is hidden |
 | `v` | Start or end a selection, then `↑` `↓` to extend |
 | `esc` | Back to the list |
+| `ctrl+_` | Hide the hint rows, or show them again |
 | `?` | This list |
 | `ctrl+c` | Leave PlanX — twice |
 
@@ -135,6 +137,44 @@ The bar along the bottom shows only what works on the row you are on. `d` reads
 `show diff` or `hide diff` depending on which you are looking at; a row with no
 versions behind it offers neither arrow. `?` is pinned last, because it is the
 key that recovers whatever the width dropped.
+
+### Putting it away
+
+The bar says how to put itself away, on its own second-to-last entry — `? help`
+stays the last word of the line:
+
+```
+… s submit · esc back · ctrl+c exit · ctrl+_ hide hints · ? help
+```
+
+`ctrl+_` hides **every** hint row at once — on a narrow terminal the bar wraps
+to as many as three, and all of them go together. The way back is written on the
+bottom border, on the left, and that is the only thing that border ever gains:
+
+```
+╰─ ctrl+_ show hints ──────────────── Star github.com/thisisnsh/planx ─╯
+```
+
+While the bar is up the border says nothing, because the bar already says it.
+
+The rows go to whatever the bar was sitting under: more plan in a review, more
+rows in the picker. The choice is remembered in `~/.planx/config.json` and holds
+across all three screens — the review, the picker and `planx defaults` — until
+you press it again.
+
+Three bars are drawn whatever the flag says, because in each of them the bar is
+not hints:
+
+- **An armed `ctrl+c`.** `Press ctrl+c again to exit.` takes the hint bar rather
+  than a row of its own, so hiding it would make the first press look like it
+  did nothing.
+- **The picker's delete confirmation.** The bar is the gate's own
+  `enter delete` / `esc cancel`.
+- **The review's `?` screen.** The bar says `any key to close`, and the press
+  that would toggle is a key — so it closes the screen. One press, one effect.
+
+If your terminal sends nothing for `ctrl+_`, see
+[Troubleshooting](Troubleshooting#the-hint-toggle-does-nothing).
 
 ## Submitting
 

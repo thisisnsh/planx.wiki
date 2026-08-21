@@ -65,6 +65,19 @@ planx defaults --json
 `--no-color` disables ANSI colour, and `NO_COLOR` in the environment is honoured
 too.
 
+## The hint toggle does nothing
+
+Some terminals send nothing at all for `ctrl+_`. `ctrl+/` sends the same byte on
+most of them and works identically, so try that first.
+
+If neither reaches PlanX, the flag is `hints` in `~/.planx/config.json`. That
+one file is safe to edit — the caution above is about the plan store, which
+`index.json` caches; `config.json` is nothing's cache:
+
+```json
+{ "format_version": 1, "hints": false }
+```
+
 ## Resume fails: the binary is not on `PATH`
 
 `ctrl+r` prints the line it was going to run, under **Resume it yourself**, and

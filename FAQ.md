@@ -117,6 +117,13 @@ Empty it: `f`, clear the text, `enter`.
 folds every note at once, `j` jumps between comments, and `g` / `G` reach the
 ends. See [Reviewing](Reviewing).
 
+### Can I hide the hint bar?
+
+`ctrl+_`, on every screen PlanX draws hints on — the review, the picker and
+`planx defaults`. Every row goes at once, the bottom border picks up
+`ctrl+_ show hints`, and the choice is remembered until you press it again. See
+[the hint bar](Reviewing#putting-it-away).
+
 ### Why does the plan use so many headings?
 
 `##`, `###` and `####` are exactly what the review can fold, and the heading is
