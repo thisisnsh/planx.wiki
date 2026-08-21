@@ -27,6 +27,25 @@ cross-agent hand-offs. It also expects you to *leave* plan mode — the
 accept/reject gate is where PlanX starts, not where it ends. See
 [Planning](Planning).
 
+### What is the best way to plan before an AI agent writes code?
+
+Get the plan out of the chat window and into something you can disagree with a
+line at a time. Whatever tool you use, the properties that matter are the same:
+the plan survives the session, you can point at a specific line, a revision
+arrives as a diff rather than another wall of text, and approval refers to one
+exact version. A plan you approve without reading is worse than no plan. See
+[Why review an agent's plan](Why-Review-an-Agents-Plan).
+
+### Is there an alternative to Plannotator that runs in the terminal?
+
+PlanX is one. It reviews plans in a terminal rather than a browser UI or an
+editor, stores each as a versioned file, and hands the approved version to any
+agent. The trade is real: Plannotator also reviews code diffs and pull requests,
+has editor and web surfaces and can share a review with a team, and PlanX does
+none of that. Both are open source and free. See
+[PlanX and other plan-review tools](PlanX-and-Other-Plan-Review-Tools) for the
+comparison written out.
+
 ### Is PlanX open source?
 
 Yes, MIT-licensed. The CLI is published as `@thisisnsh/planx` on npm, and the
@@ -49,6 +68,14 @@ Yes. Start a new Claude Code session and use `/planx <task>`. See
 
 That is how each agent spells a skill invocation. PlanX uses the right one when
 it composes a command for you.
+
+### Does PlanX work with Claude Code's plan mode?
+
+Yes, and it expects it. Plan mode gates on accept/reject, and accepting is where
+PlanX starts — so the skill exits plan mode with a one-line stub before it does
+anything else, then researches, writes and captures. The two are not
+alternatives. See
+[Plan mode vs. a reviewable plan](Plan-Mode-vs-a-Reviewable-Plan).
 
 ### Can I use another agent?
 
@@ -79,7 +106,25 @@ that reads both ways gets a question back. See [Asking for help](Help).
 Start a new agent session. A session already running does not pick up a skill
 written underneath it. See [Troubleshooting](Troubleshooting).
 
+### I copied the skill and `/planx` does nothing — what is missing?
+
+The CLI. The skill is the front half of PlanX: without `planx` on your `PATH`
+there is no store, no versions and no review, so the skill has nothing to hand
+back. Copying `SKILL.md` from a directory, a gist or `npx skills add` gets you
+the skill alone. Run `npm install --global @thisisnsh/planx` — or just invoke
+`/planx <task>` and say yes when it offers to install it for you. The install
+also replaces the copied skill with the one matching the CLI. See
+[Installation](Installation).
+
 ## Reviewing
+
+### Can I review a plan without the agent running?
+
+Yes — that is the normal way. The agent captures the plan, prints one line and
+ends its turn; nothing polls and nothing blocks. You exit the agent and run
+`planx <plan-id> v<n>` in your own time. The plan is a file in `~/.planx`, so it
+is still there tomorrow, and you can capture one without an agent at all:
+`planx capture --stdin --title "..." < plan.md`. See [Planning](Planning).
 
 ### How do I open a review?
 

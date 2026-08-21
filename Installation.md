@@ -10,6 +10,21 @@ PlanX skill into the agents already on the machine, and seeds the store.
 **Node 20.19 or newer.** The package declares `"node": ">=20.19.0"` and npm
 refuses the install below it.
 
+## Installing the skill on its own
+
+```bash
+npx skills add thisisnsh/planx
+```
+
+This installs the PlanX skill without the CLI, and PlanX is only half a tool
+that way — no store, no versions, no review. It is a valid way in all the same:
+the first time you run `/planx`, the skill notices the CLI is missing and offers
+to install it, then carries on with what you asked for. See
+[The skill](The-Skill).
+
+If you already know you want PlanX, `npm install --global @thisisnsh/planx` is
+one step instead of two.
+
 ## What `postinstall` does
 
 npm runs `planx add-skills` after every install, so the skills on disk are the

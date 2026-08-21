@@ -67,5 +67,17 @@ second plan and never silently starts implementing.
 
 ## If `planx` is not installed
 
-The skill says so and stops. It does not fall back to writing the plan into
-chat, because a plan in chat is the thing PlanX exists to replace.
+The skill never falls back to writing the plan into chat, because a plan in chat
+is the thing PlanX exists to replace. Instead it says the CLI is missing and
+offers to install it — `npm install --global @thisisnsh/planx`. Agree and it
+runs the install, checks that `planx --version` answers, and carries on with the
+branch you were on. Decline, or let the install fail, and it stops and leaves
+you the command.
+
+That matters because the skill travels on its own. Skill directories redistribute
+`SKILL.md` files, `npx skills add` installs the skill without the package, and a
+plugin install does the same — so copies exist that never came through npm. The
+install repairs the copy that triggered it: `postinstall` runs
+`planx add-skills`, which overwrites the skill in place with the version matching
+the CLI. One `/planx` in a broken install ends with a working install and the
+plan you asked for. See [Installation](Installation).
