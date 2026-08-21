@@ -121,7 +121,9 @@ an unchanged run in a diff — and expands whatever is hidden there. A `##` fold
 and takes its subsections with it; a `####` folds on its own.
 
 `h` folds every note at once, for a pass over the plan itself after a round of
-commenting. `j` walks the feedback on this version, wrapping at the end.
+commenting. `j` walks the feedback on this version, wrapping at the end, and
+opens whatever hides the note it is going to — a folded section, or an unchanged
+run in a diff.
 
 `g` and `G` reach the ends, and `ctrl+j` / `ctrl+k` move a screen at a time. The
 arrows accelerate when held, so a plan of two hundred rows is not two hundred
