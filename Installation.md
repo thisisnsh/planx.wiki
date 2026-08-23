@@ -26,6 +26,11 @@ to install it, then carries on with what you asked for. See
 If you already know you want PlanX, `npm install --global @thisisnsh/planx` is
 one step instead of two.
 
+The skill is also listed on
+[Smithery](https://smithery.ai/skills/thisisnsh/planx) and
+[LobeHub](https://lobehub.com/skills/thisisnsh-planx-planx), if you install
+skills through one of those directories instead.
+
 For another agent, install the skill with the skill manager that agent supports,
 then add its command with [`planx defaults`](Custom-Agents). The skill and CLI
 work there too; automatic session recording and resuming depend on the agent
